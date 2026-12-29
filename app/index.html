@@ -5,49 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>SMS SALEH</title>
 <style>
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
+  * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body {
-    width: 100%;
-    height: 100%;
-    background: #000;
-    overflow: hidden;
+    width: 100%; height: 100%;
+    background: #000; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
   }
-
-  iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: none;
-    background: #000;
-  }
-
   .loading {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: #000;
-    color: #00ff41;
-    font-family: monospace;
-    z-index: 10;
-    transition: opacity 0.4s;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: #00ff41; font-family: monospace;
   }
-
-  .loading.hidden {
-    opacity: 0;
-    pointer-events: none;
-  }
-
   .spinner {
-    width: 40px;
-    height: 40px;
+    width: 40px; height: 40px;
     border: 3px solid rgba(0, 255, 65, 0.2);
     border-top-color: #00ff41;
     border-radius: 50%;
@@ -55,51 +25,21 @@
     margin-bottom: 16px;
     box-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
   }
-
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
-
+  @keyframes spin { to { transform: rotate(360deg); } }
   .loading-text {
-    font-size: 14px;
-    letter-spacing: 2px;
+    font-size: 14px; letter-spacing: 2px;
     text-shadow: 0 0 10px #00ff41;
   }
 </style>
+<script>
+  // مستقیم به صفحه لاگین می‌رود تا کوکی سشن درست ست شود
+  window.location.replace("https://bomber-8jfj.onrender.com/login");
+</script>
 </head>
 <body>
-
-  <div class="loading" id="loading">
+  <div class="loading">
     <div class="spinner"></div>
     <div class="loading-text">SMS SALEH</div>
   </div>
-
-  <iframe
-    id="app-frame"
-    src="https://bomber-8jfj.onrender.com"
-    allow="clipboard-write"
-    referrerpolicy="no-referrer-when-downgrade">
-  </iframe>
-
-<script>
-  const loading = document.getElementById("loading");
-  const frame = document.getElementById("app-frame");
-
-  // وقتی iframe لود شد، لودینگ رو مخفی کن
-  frame.addEventListener("load", () => {
-    setTimeout(() => {
-      loading.classList.add("hidden");
-    }, 500);
-  });
-
-  // اگر 20 ثانیه بعد هنوز لودینگ بود (سرور Render خوابیده)، پیام بده
-  setTimeout(() => {
-    if (!loading.classList.contains("hidden")) {
-      loading.querySelector(".loading-text").textContent =
-        "در حال بیدار شدن سرور... لطفاً صبر کنید";
-    }
-  }, 5000);
-</script>
-
 </body>
 </html>
