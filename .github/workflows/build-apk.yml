@@ -44,7 +44,7 @@ jobs:
                   mavenCentral()
               }
           }
-          rootProject.name = "SMS SALEH"
+          rootProject.name = "SMSSALEH"
           include(":app")
           EOF
           cat > build.gradle <<'EOF'
@@ -59,11 +59,11 @@ jobs:
           }
 
           android {
-              namespace = "com.fazlerabbi.sms saleh"
+              namespace = "com.fazlerabbi.smssaleh"
               compileSdk = 34
 
               defaultConfig {
-                  applicationId = "com.fazlerabbi.sms saleh"
+                  applicationId = "com.fazlerabbi.smssaleh"
                   minSdk = 23
                   targetSdk = 34
                   versionCode = 1
@@ -99,9 +99,9 @@ jobs:
       - run: gradle :app:assembleDebug
 
       - name: Rename APK
-        run: mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/SMS SALEH.apk
+        run: mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/SMSSALEH.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: Silicon
-          path: app/build/outputs/apk/debug/SMS SALEH.apk
+          path: app/build/outputs/apk/debug/SMSSALEH.apk
