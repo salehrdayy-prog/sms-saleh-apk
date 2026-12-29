@@ -59,11 +59,11 @@ jobs:
           }
 
           android {
-              namespace = "com.fazlerabbi.smssaleh"
+              namespace = "com.fazlerabbi.silicon"
               compileSdk = 34
 
               defaultConfig {
-                  applicationId = "com.fazlerabbi.smssaleh"
+                  applicationId = "com.fazlerabbi.silicon"
                   minSdk = 23
                   targetSdk = 34
                   versionCode = 1
@@ -94,7 +94,6 @@ jobs:
         run: |
           sed -i 's/android:minSdkVersion="12"/android:minSdkVersion="23"/' AndroidManifest.xml
           sed -i 's/android:targetSdkVersion="27"/android:targetSdkVersion="34"/' AndroidManifest.xml
-          # حذف package از manifest (Gradle 8+ اجازه وجودش را نمی‌دهد)
           sed -i 's/ package="[^"]*"//' AndroidManifest.xml
           cat AndroidManifest.xml
 
